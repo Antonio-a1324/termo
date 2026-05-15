@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo das Palavras</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Jogo das Palavras</h1>
+
+        <div id="setup-container">
+            <input onkeydown="iniciarJogo(event)" type="text" id="nickname-input" placeholder="Digite seu nickname...">
+            <p class="instruction">Pressione Enter para iniciar</p>
+        </div>
+
+        <div id="game-container" class="hidden">
+            <h2 id="player-display"></h2>
+            
+            <div id="hint-container" class="hidden">
+                <span class="hint-label">Dica:</span> <span id="hint-display"></span>
+            </div>
+            
+            <div id="word-display" class="word-slots"></div>
+            
+            <div class="input-group">
+                <input onkeydown="tentarLetra(event)" type="text" id="letter-input" maxlength="1" placeholder="?" autocomplete="off">
+            </div>
+
+            <div class="status-info">
+                <p class="error-text">Erros: <span id="error-count">0</span> / 4</p>
+                <p id="game-message"></p>
+                <p id="word-reveal" class="hidden"></p>
+            </div>
+            
+            <button onclick="reiniciarJogo()" id="reset-btn" class="hidden">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <footer>Desenvolvido por Anthony</footer>
+
+    <audio id="audio-acerto" src="tmp61fq4oi1.mp3" preload="auto"></audio>
+    <audio id="audio-erro" src="errou_8.mp3" preload="auto"></audio>
+    <audio id="audio-vitoria" src="fahhhhhhhhhhhhhh.mp3" preload="auto"></audio>
+
+    <script src="index.js"></script>
+</body>
+</html>
